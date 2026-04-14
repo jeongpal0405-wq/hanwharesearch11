@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>아침미팅 요약 · PPT 초안 (PoC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --panel: #141a22;
+      --border: #243042;
+      --text: #e8edf5;
+      --muted: #8b98ad;
+      --accent: #3d8bfd;
+      --accent-dim: #1f4a8a;
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans KR", "DM Sans", system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1a2744 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #122032 0%, transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      background: rgba(12, 15, 20, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0.35rem 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 52rem;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+    @media (min-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+    }
+    .card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1018;
+      color: var(--text);
+      padding: 0.55rem 0.65rem;
+      font: inherit;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    input[type="file"] {
+      width: 100%;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+      background: var(--accent-dim);
+      color: #bfdbfe;
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+    .badge.off { background: #3a2e12; color: #fde68a; }
+    button.primary {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, #3d8bfd, #2563eb);
+      color: #fff;
+    }
+    button.primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .result {
+      margin-top: 1.25rem;
+    }
+    .result h3 { font-size: 0.95rem; margin: 0 0 0.5rem; }
+    ul.clean {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+    .download-row {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    a.dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      background: #065f46;
+      color: #d1fae5;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    a.dl:hover { filter: brightness(1.08); }
+    .err {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      background: #3f1d1d;
+      border: 1px solid #7f1d1d;
+      color: #fecaca;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>리서치 아침미팅 → 요약 · PPT 초안 <span class="badge" id="apiBadge">API 확인 중</span></h1>
+    <p>
+      녹음·리포트에서 핵심만 빠르게 정리해 영업이 활용하고, 애널리스트의 반복 설명 부담을 줄이기 위한 PoC입니다.
+      OpenAI 키가 없으면 데모 요약 규칙으로 동작합니다. 오디오 전사만 키가 필요합니다.
+    </p>
+  </header>
+  <main>
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>기본 설정</h2>
+        <label for="title">미팅 제목</label>
+        <input id="title" type="text" value="데일리 브리핑" />
+        <label for="dept" style="margin-top:0.75rem">부서 템플릿</label>
+        <select id="dept">
+          <option value="corporate">기업분석</option>
+          <option value="strategy">투자전략</option>
+          <option value="global">글로벌 리서치</option>
+          <option value="digital">디지털자산 리서치</option>
+        </select>
+        <p class="hint">향후 부서별 슬라이드 구조·톤을 확장할 수 있도록 구분합니다.</p>
+      </div>
+      <div class="card">
+        <h2>입력 (애널리스트)</h2>
+        <label for="audio">오디오 (mp3/m4a/wav 등)</label>
+        <input id="audio" type="file" accept="audio/*" />
+        <label for="tfile" style="margin-top:0.65rem">전사 텍스트 파일 (.txt)</label>
+        <input id="tfile" type="file" accept=".txt,.md" />
+        <label for="rfile" style="margin-top:0.65rem">리포트 발췌 (.txt / .md)</label>
+        <input id="rfile" type="file" accept=".txt,.md" />
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h2>전사 / 노트 직접 붙여넣기</h2>
+      <label for="transcript">미팅 전사 또는 핵심 메모</label>
+      <textarea id="transcript" placeholder="전사가 없으면 여기에 메모를 붙여넣어도 됩니다. 오디오만 올릴 경우 OpenAI API 키로 Whisper 전사가 실행됩니다."></textarea>
+      <label for="report" style="margin-top:0.65rem">게시 리포트 발췌 (선택)</label>
+      <textarea id="report" placeholder="이미 배포된 리포트 요지, 표, 투자의견 등을 붙여넣으면 요약에 반영됩니다."></textarea>
+    </div>
+    <button class="primary" id="go">PPT 초안 생성</button>
+    <div id="error" class="err" style="display:none"></div>
+    <div id="result" class="result card" style="display:none;margin-top:1rem">
+      <h3>요약 미리보기</h3>
+      <div id="blocks"></div>
+      <div class="download-row">
+        <a class="dl" id="dl" href="#">PPT 다운로드</a>
+        <span class="hint" id="dlHint"></span>
+      </div>
+    </div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    async function refreshHealth() {
+      try {
+        const r = await fetch("/api/health");
+        const j = await r.json();
+        const b = $("apiBadge");
+        if (j.openai) {
+          b.textContent = "OpenAI 연결됨";
+          b.className = "badge";
+        } else {
+          b.textContent = "데모 모드 (키 없음)";
+          b.className = "badge off";
+        }
+      } catch {
+        $("apiBadge").textContent = "서버 오류";
+      }
+    }
+    refreshHealth();
+
+    function section(name, items) {
+      if (!items || !items.length) return "";
+      const li = items.map((x) => `<li>${escapeHtml(String(x))}</li>`).join("");
+      return `<div style="margin-bottom:0.75rem"><strong>${escapeHtml(name)}</strong><ul class="clean">${li}</ul></div>`;
+    }
+    function escapeHtml(s) {
+      return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    $("go").onclick = async () => {
+      $("error").style.display = "none";
+      $("result").style.display = "none";
+      $("go").disabled = true;
+      const fd = new FormData();
+      fd.append("meeting_title", $("title").value.trim());
+      fd.append("department", $("dept").value);
+      fd.append("transcript_text", $("transcript").value);
+      fd.append("report_text", $("report").value);
+      const af = $("audio").files[0];
+      if (af) fd.append("audio", af);
+      const tf = $("tfile").files[0];
+      if (tf) fd.append("transcript_file", tf);
+      const rf = $("rfile").files[0];
+      if (rf) fd.append("report_file", rf);
+      try {
+        const res = await fetch("/api/process", { method: "POST", body: fd });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const d = j.detail;
+          const msg =
+            typeof d === "string"
+              ? d
+              : Array.isArray(d)
+                ? d.map((x) => x.msg || JSON.stringify(x)).join("\n")
+                : res.statusText || "처리 실패";
+          throw new Error(msg);
+        }
+        const s = j.summary || {};
+        $("blocks").innerHTML =
+          section("핵심 하이라이트", s.highlights) +
+          section("주요 토픽", s.themes) +
+          section("영업 활용", s.action_items) +
+          section("종목·섹터", s.tickers_or_names);
+        const base = window.location.origin;
+        $("dl").href = base + j.ppt_download_url;
+        $("dlHint").textContent = j.openai_configured
+          ? "LLM 요약이 적용되었습니다."
+          : "데모 규칙 요약입니다. 품질을 올리려면 OPENAI_API_KEY를 설정하세요.";
+        $("result").style.display = "block";
+      } catch (e) {
+        $("error").textContent = String(e.message || e);
+        $("error").style.display = "block";
+      } finally {
+        $("go").disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>
